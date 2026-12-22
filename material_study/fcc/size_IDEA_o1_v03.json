@@ -1,0 +1,20 @@
+{
+ "sensor_radius_m": 2.0608760532289963,
+ "sensor_half_length_m": 2.391764395999606,
+ "groups": {
+  "drift_chamber": {
+   "mass_kg": 869.8027848286439,
+   "silicon_m2": 0.0
+  },
+  "silicon_wrapper": {
+   "mass_kg": 422.03570286720213,
+   "silicon_m2": 163.78341888000023
+  },
+  "vertex": {
+   "mass_kg": 9.145571095597537,
+   "silicon_m2": 3.737233920000002
+  }
+ },
+ "mass_kg": 1300.9840587914437,
+ "silicon_m2": 167.52065280000022
+}

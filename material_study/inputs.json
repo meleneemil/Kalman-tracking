@@ -1,0 +1,54 @@
+{
+  "_comment": "Every number the plots depend on. Change here, then rerun scan_material.py.",
+
+  "fsr_requirements": {
+    "_source": "quoted: FCC Feasibility Study Report Vol. 1, arXiv:2505.00272, Table 13, p. 119",
+    "d0_a_um": 3,
+    "d0_b_um_GeV": 15,
+    "momentum_limit_percent": {"aggressive": 0.1, "conservative": 0.2},
+    "momentum_at_pt_GeV": 50,
+    "beampipe_xx0_percent": {"aggressive": 0.5, "conservative": 1.0},
+    "vertex_xx0_percent": 1.0
+  },
+
+  "workshop_values": {
+    "_source": "tracking workshop, Nov 2026, second-hand summary: check against the talks",
+    "_working_choice": "where the two differ we work with fsr_requirements",
+    "momentum_ms_only_limit_percent": 0.1,
+    "momentum_ms_proxy_pt_GeV": 1,
+    "acceptance_mrad": {"tracking_requirements_talk": 100, "physics_impact_studies": 140},
+    "inner_vertex_layer_xx0_percent_allegro": 0.25
+  },
+
+  "our_choices": {
+    "_source": "our assumptions, not from any document",
+    "degradation_targets_percent": [5, 10],
+    "safety_factor": 1.5,
+    "scenarios": {
+      "A": {"name": "keep today's performance", "max_degradation_percent": 5},
+      "B": {"name": "accept a little loss", "max_degradation_percent": 10},
+      "C": {"name": "relaxed physics", "d0_times_target": 2, "momentum_level": "conservative"}
+    },
+    "scenario_bfields_T": [2.0, 3.0],
+    "pt_GeV": [1, 2, 5, 10, 20, 50, 100],
+    "theta_deg": [90, 45, 20],
+    "added_xx0_percent": [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1, 1.5, 2, 3, 4.5, 7, 10]
+  },
+
+  "model": {
+    "_source": "selvaggi/Kalman-tracking, upstream IDEA card (approximates IDEA_o1_v03)",
+    "card": "GeoIDEA_NewDCH_clean.txt",
+    "bfield_T": 2.0
+  },
+
+  "locations_m": {
+    "_format": "barrel: [r, half length]; disk: [z, r_min, r_max]",
+    "on each inner vertex layer": [["barrel", 0.0138, 0.0965], ["barrel", 0.0228, 0.1609], ["barrel", 0.0341, 0.2575]],
+    "on each outer vertex layer": [["barrel", 0.1401, 0.1631], ["barrel", 0.3151, 0.3263]],
+    "shell r=1.2 cm": [["barrel", 0.012, 0.0965]],
+    "shell r=5.4 cm": [["barrel", 0.054, 0.2575]],
+    "shell r=10 cm": [["barrel", 0.10, 0.2575]],
+    "shell r=33 cm": [["barrel", 0.33, 0.33]],
+    "inner-barrel end disks, z=±26.8 cm": [["disk", 0.268, 0.036, 0.14], ["disk", -0.268, 0.036, 0.14]]
+  }
+}

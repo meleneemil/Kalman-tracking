@@ -1,0 +1,145 @@
+{
+ "single_allowance_percent": {
+  "on each inner vertex layer": 0.07846153846153847,
+  "on each outer vertex layer": 0.2689072609633357,
+  "shell r=1.2 cm": 0.10254028436018958,
+  "shell r=5.4 cm": 0.2720566860465116,
+  "shell r=10 cm": 0.5827965646806226,
+  "shell r=33 cm": 0.2908415841584158,
+  "inner-barrel end disks, z=\u00b126.8 cm": 0.7511232349165596
+ },
+ "results": {
+  "A 2": {
+   "amounts_percent": {
+    "on each inner vertex layer": 0.027392578125000004,
+    "on each outer vertex layer": 0.09388119706483644,
+    "shell r=1.2 cm": 0.03579897622926541,
+    "shell r=5.4 cm": 0.0949807277945585,
+    "shell r=10 cm": 0.20346657409504157,
+    "shell r=33 cm": 0.1015389319693688,
+    "inner-barrel end disks, z=\u00b126.8 cm": 0.2622329653151075
+   },
+   "factor": 0.34912109375,
+   "set_by": "5 % worse than today",
+   "worse_than_today_percent": {
+    "d0": 4.997896487375786,
+    "z0": 4.913511392371972,
+    "pT": 3.5219788398681118
+   },
+   "d0_over_target": 1.1144492754979076,
+   "momentum_percent": 0.18355172789196297,
+   "today_d0_over_target": 1.0850528106968278,
+   "today_momentum_percent": 0.17827039701264868
+  },
+  "B 2": {
+   "amounts_percent": {
+    "on each inner vertex layer": 0.05731370192307693,
+    "on each outer vertex layer": 0.19642835078181164,
+    "shell r=1.2 cm": 0.07490247334123223,
+    "shell r=5.4 cm": 0.19872890738553778,
+    "shell r=10 cm": 0.4257146781065485,
+    "shell r=33 cm": 0.21245068842821782,
+    "inner-barrel end disks, z=\u00b126.8 cm": 0.5486720505054556
+   },
+   "factor": 0.73046875,
+   "set_by": "10 % worse than today",
+   "worse_than_today_percent": {
+    "d0": 9.99788596984159,
+    "z0": 9.924148176941694,
+    "pT": 6.846323562716727
+   },
+   "d0_over_target": 1.14726765030071,
+   "momentum_percent": 0.18951270548972549,
+   "today_d0_over_target": 1.0850528106968278,
+   "today_momentum_percent": 0.17827039701264868
+  },
+  "C 2": {
+   "amounts_percent": {
+    "on each inner vertex layer": 0.11525954026442309,
+    "on each outer vertex layer": 0.395023190726658,
+    "shell r=1.2 cm": 0.15063107690313982,
+    "shell r=5.4 cm": 0.3996496777201808,
+    "shell r=10 cm": 0.8561247386922134,
+    "shell r=33 cm": 0.4272445829788057,
+    "inner-barrel end disks, z=\u00b126.8 cm": 1.1033956309797215
+   },
+   "factor": 1.468994140625,
+   "set_by": "momentum at 0.2 %",
+   "worse_than_today_percent": {
+    "d0": 18.025330789940774,
+    "z0": 17.965045408356815,
+    "pT": 12.187875540685589
+   },
+   "d0_over_target": 1.2090907642970212,
+   "momentum_percent": 0.19999777112643638,
+   "today_d0_over_target": 1.0850528106968278,
+   "today_momentum_percent": 0.17827039701264868
+  },
+  "A 3": {
+   "amounts_percent": {
+    "on each inner vertex layer": 0.027392578125000004,
+    "on each outer vertex layer": 0.09388119706483644,
+    "shell r=1.2 cm": 0.03579897622926541,
+    "shell r=5.4 cm": 0.0949807277945585,
+    "shell r=10 cm": 0.20346657409504157,
+    "shell r=33 cm": 0.1015389319693688,
+    "inner-barrel end disks, z=\u00b126.8 cm": 0.2622329653151075
+   },
+   "factor": 0.34912109375,
+   "set_by": "5 % worse than today",
+   "worse_than_today_percent": {
+    "d0": 4.99795323429586,
+    "z0": 4.913517082861962,
+    "pT": 3.5201673495292907
+   },
+   "d0_over_target": 1.1144495865592954,
+   "momentum_percent": 0.12235247293606061,
+   "today_d0_over_target": 1.0850534347263738,
+   "today_momentum_percent": 0.11883198398908641
+  },
+  "B 3": {
+   "amounts_percent": {
+    "on each inner vertex layer": 0.05731370192307693,
+    "on each outer vertex layer": 0.19642835078181164,
+    "shell r=1.2 cm": 0.07490247334123223,
+    "shell r=5.4 cm": 0.19872890738553778,
+    "shell r=10 cm": 0.4257146781065485,
+    "shell r=33 cm": 0.21245068842821782,
+    "inner-barrel end disks, z=\u00b126.8 cm": 0.5486720505054556
+   },
+   "factor": 0.73046875,
+   "set_by": "10 % worse than today",
+   "worse_than_today_percent": {
+    "d0": 9.99795966998005,
+    "z0": 9.92415862164524,
+    "pT": 6.842576196376715
+   },
+   "d0_over_target": 1.1472677901294326,
+   "momentum_percent": 0.1263259759051753,
+   "today_d0_over_target": 1.0850534347263738,
+   "today_momentum_percent": 0.11883198398908641
+  },
+  "C 3": {
+   "amounts_percent": {
+    "on each inner vertex layer": 1.2728545673076925,
+    "on each outer vertex layer": 4.362390057737239,
+    "shell r=1.2 cm": 1.6634757849526067,
+    "shell r=5.4 cm": 4.413482098246729,
+    "shell r=10 cm": 9.454508332494632,
+    "shell r=33 cm": 4.718223043007425,
+    "inner-barrel end disks, z=\u00b126.8 cm": 12.185214041439345
+   },
+   "factor": 16.22265625,
+   "set_by": "d0 at 2 x target",
+   "worse_than_today_percent": {
+    "d0": 119.07934094732306,
+    "z0": 127.79829008147492,
+    "pT": 91.89268296544671
+   },
+   "d0_over_target": 1.999829621904465,
+   "momentum_percent": 0.1793693596893945,
+   "today_d0_over_target": 1.0850534347263738,
+   "today_momentum_percent": 0.11883198398908641
+  }
+ }
+}
