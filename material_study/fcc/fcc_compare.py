@@ -105,7 +105,7 @@ def plot_allowed(data):
     fig, ax = plt.subplots(figsize=(10, 6))
     for top in (25,):
         below = today
-        for key, colour, label in (("A", "#0e3d7e", "A: keep today's performance"), ("B", "#338ced", "B: accept a little loss"),
+        for key, colour, label in (("A", "#0e3d7e", "A: at most 5 % worse than today"), ("B", "#338ced", "B: at most 10 % worse"),
                                    ("C", "#a9d0fa", "C: relaxed physics")):
             ax.fill_between(eta[seen], below[seen], totals[key][seen], color=colour, lw=0, label=f"+ allowed in the vertex region, {label}")
             below = totals[key]

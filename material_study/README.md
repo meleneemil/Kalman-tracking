@@ -14,7 +14,7 @@ python3 scan_material.py    # one passive layer at one place, x/X0 raised step b
 python3 scenarios.py        # all places filled at once
 python3 requirements.py     # today's model against the requirements
 python3 slide_plots.py      # figures
-python3 explain_plots.py    # sketches of d0, momentum, angle, energy
+python3 explain_plots.py    # sketches and curves of d0, momentum, angle, energy
 ```
 
 In this order; about 3 minutes in all.

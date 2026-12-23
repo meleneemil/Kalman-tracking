@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Figures: where the seven places are, d0 against momentum, today against the requirements, resolution against extra
-material, allowances, impact parameter sketch.
+material, allowances.
 Needs scan_material.py, scenarios.py and requirements.py to have run; same setup.  Writes fig/*.png.
 """
 
@@ -9,6 +9,7 @@ import csv
 import json
 
 import numpy as np
+import matplotlib.transforms
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
@@ -235,62 +236,57 @@ def allowances():
     value = {t: {place: min(v for v in (scan.allowed(scan.XX0_PERCENT,
                  [worst[place, q, x] for x in scan.XX0_PERCENT], t) for q in scan.PARAMS.values()) if v is not None)
                  for place in PLACES} for t in (5, 10)}
+    names = {"d0": "d0", "z0": "z0", "pT": "pT"}
+    setby = {}
+    for place in PLACES:
+        for t in (5, 10):
+            each = {q: scan.allowed(scan.XX0_PERCENT, [worst[place, q, x] for x in scan.XX0_PERCENT], t) for q in scan.PARAMS.values()}
+            first = ", ".join(names[q] for q, v in each.items() if v is not None and v <= 1.2 * value[t][place])
+            assert setby.setdefault(place, first) == first, (place, setby[place], first)
     order = sorted(PLACES, key=value[5].get)
-    y = np.arange(len(order))
-    fig, ax = plt.subplots(figsize=(8.6, 6.0))
-    for shift, target, colour in ((-0.19, 5, "#1b5fb0"), (0.19, 10, "#8fbcf0")):
-        v = [value[target][place] for place in order]
-        ax.barh(y + shift, v, height=0.34, color=colour, label=f"{target} % worse")
-        for yy, x in zip(y + shift, v):
-            ax.text(x + 0.02, yy, f"{x:.2f} %  ({x * 2.6:.1f} mm CF)", va="center", fontsize=12, color=INK)
-    ax.set_yticks(y, [name.replace("inner-barrel ", "").replace("r=", "r = ").replace("z=", "z = ") for name in order])
-    for tick, place in zip(ax.get_yticklabels(), order):  # each name boxed in its colour, as on the layout plot
-        tick.set(color="white", fontsize=12, fontweight="bold",
+    lost = momentum_limit_places()  # places where momentum leaves the FSR 0.2 % within the scanned 10 % X0
+    dark, light, light_text = "#1b5fb0", "#a9ccf5", "#4a8ad4"
+    fig = plt.figure(figsize=(12.2, 3.95))
+    ax = fig.add_axes([0.597, 0.13, 0.378, 0.68])  # the bars; names and numbers are a table to their left
+    across = matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData)
+    ax.set_xlim(0, 2.0)
+    ax.set_ylim(len(order) - 0.5, -0.5)
+    groups = ((5, 0.297, 0.434, dark, "up to 5 % worse"), (10, 0.438, 0.575, light_text, "up to 10 % worse"))
+    for target, left, right, colour, title in groups:
+        fig.text((left + right) / 2, 0.93, title, ha="center", fontsize=12.5, fontweight="bold", color=colour)
+        fig.add_artist(Line2D([left + 0.008, right - 0.008], [0.905, 0.905], color=colour, lw=2.5, transform=fig.transFigure))
+        for x, unit in ((left + 0.034, "% X0"), (left + 0.101, "mm CF")):
+            fig.text(x, 0.835, unit, ha="center", fontsize=11.5, color="#555555")
+    fig.text(0.262, 0.835, "set by", ha="center", fontsize=11.5, color="#555555")
+    fig.text(0.597, 0.835, "extra material, % X0", fontsize=11.5, color="#555555")
+    for x in (0.231, 0.293, 0.436, 0.580):  # names | set by | 5 % | 10 % | bars
+        fig.add_artist(Line2D([x, x], [0.13, 0.97], color="#8a8a8a", lw=1.1, transform=fig.transFigure))
+    fig.add_artist(Line2D([0.02, 0.985], [0.81, 0.81], color="#333333", lw=1.2, transform=fig.transFigure))
+    for row, place in enumerate(order):
+        five, ten = value[5][place], value[10][place]
+        name = (place.replace("on each inner vertex layer", "each of 3 inner vertex layers")
+                .replace("on each outer vertex layer", "each of 2 outer vertex layers")
+                .replace("inner-barrel ", "").replace("r=", "r = ").replace("z=", "z = "))
+        fig.text(0.222, row, name, transform=across, ha="right", va="center", fontsize=11.5, color="white", fontweight="bold",
                  bbox={"boxstyle": "round,pad=0.25", "facecolor": STRONG[place], "edgecolor": "none"})
-    ax.tick_params(axis="y", length=0, pad=8)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 2.45)
-    ax.set_xlabel("extra x/X0 [%], one place at a time, no safety factor", fontsize=12)
+        fig.text(0.262, row, setby[place], transform=across, ha="center", va="center", fontsize=12, color=INK)
+        for target, left, _, _, _ in groups:
+            amount = value[target][place]
+            for x, text in ((left + 0.034, f"{amount:.2f}"), (left + 0.101, f"{round(amount, 2) * 2.6:.1f}")):
+                fig.text(x, row, text, transform=across, ha="center", va="center", fontsize=12.5, color=INK,
+                         fontweight="bold" if target == 5 else "normal")
+        if row:
+            fig.add_artist(Line2D([0.236, 0.575], [row - 0.5, row - 0.5], color="#e2e2e2", lw=0.8, transform=across))
+        ax.barh(row, five, height=0.56, color=dark)
+        ax.barh(row, ten - five, left=five, height=0.56, color=light)
+        limit = lost.get(place)
+        if limit is not None:
+            ax.plot([ten, limit], [row, row], color=GREY, lw=1.2, ls=":")
+            ax.plot(limit, row, "D", color="black", ms=9)
+            ax.text(limit + 0.035, row, f"momentum misses 0.2 % ({limit:.2f} %)", va="center", fontsize=11, color="black")
+    ax.set_yticks([])
     ax.spines[["top", "right"]].set_visible(False)
-    ax.axvline(0, color=ADDED, lw=6, clip_on=False, zorder=5, label="FSR d0 target: 0 (already over)")
-    for i, place in enumerate(order):
-        x = momentum_limit_places().get(place)
-        if x is not None:
-            ax.plot(x, i + 0.49, "D", color=ADDED, ms=8, zorder=6)
-            ax.text(x + 0.04, i + 0.49, f"momentum limit {x:.1f} %", va="center", fontsize=10.5, color=ADDED)
-    ax.plot([], [], "D", color=ADDED, ms=8, ls="none", label="momentum 0.2 % limit")
-    ax.legend(frameon=False, loc="upper right", fontsize=11.5)
-    fig.tight_layout()
     fig.savefig(FIG / "allowances.png", dpi=180)
-
-
-def impact_parameter():
-    fig, ax = plt.subplots(figsize=(9, 5.2))
-    origin, decay = np.array([0.0, 0.0]), np.array([3.4, 1.7])
-    unit = lambda angle: np.array([np.cos(np.radians(angle)), np.sin(np.radians(angle))])
-    ax.plot(*np.c_[origin, decay], color=INK, lw=2, ls="--")
-    for angle, colour in ((12, "#257de0"), (38, GREY), (64, GREY)):
-        ax.plot(*np.c_[decay, decay + 3.8 * unit(angle)], color=colour, lw=2)
-    along = unit(12)
-    foot = decay + np.dot(origin - decay, along) * along  # closest point of the extended track
-    ax.plot(*np.c_[foot - 1.2 * along, decay], color="#257de0", lw=1.6, ls=":")
-    ax.annotate("", foot, origin, arrowprops={"arrowstyle": "<->", "color": "#c0392b", "lw": 2,
-                                              "shrinkA": 0, "shrinkB": 0})
-    ax.text(*(foot / 2 + [-0.2, 0]), "d0", color="#c0392b", fontsize=17, ha="right", va="center", fontweight="bold")
-    ax.plot(*origin, marker="o", color=INK, ms=9)
-    ax.plot(*decay, marker="o", color=INK, ms=6)
-    ax.text(-0.3, -0.45, "collision point", fontsize=12)
-    ax.text(2.0, 0.55, "B meson", fontsize=12)
-    ax.text(decay[0] + 0.25, decay[1] - 0.35, "B decays here", fontsize=12)
-    ax.text(*(decay + 3.8 * along + [-0.2, 0.3]), "a track from the decay", color="#257de0", fontsize=12, ha="center")
-    ax.text(-1.0, 1.55, "the same track, extended backwards", color="#257de0", fontsize=11)
-    ax.text(-2.0, 4.9, "view along the beam, not to scale", fontsize=10, color="#666666")
-    ax.set_xlim(-2.2, 8.2)
-    ax.set_ylim(-0.8, 5.3)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    fig.tight_layout()
-    fig.savefig(FIG / "impact_parameter.png", dpi=180)
 
 
 if __name__ == "__main__":
@@ -299,5 +295,4 @@ if __name__ == "__main__":
     where_we_stand()
     degradation()
     allowances()
-    impact_parameter()
     print(f"# written: {FIG}")
